@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Máy tính ký quỹ và quản lý rủi ro giao dịch Futures.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Trading Risk Calculator</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">CÔNG CỤ GIAO DỊCH</p>
+        <h1>Trading Risk<br>Calculator</h1>
+      </div>
+      <span class="status">OFFLINE READY</span>
+    </header>
+
+    <section class="panel inputs" aria-label="Thông số đầu vào">
+      <label class="field">
+        <span>Mức lỗ tối đa <small>(USDT)</small></span>
+        <input id="loss" type="number" min="0.01" step="0.01" inputmode="decimal" value="7">
+      </label>
+      <label class="field">
+        <span>Giá đi ngược <small>(%)</small></span>
+        <input id="move" type="number" min="0.01" step="0.01" inputmode="decimal" value="4">
+      </label>
+      <div class="field">
+        <span>Đòn bẩy <small>(tối đa 12x)</small></span>
+        <div class="leverage">
+          <button id="minus" class="step" type="button" aria-label="Giảm đòn bẩy">−</button>
+          <input id="lev" type="number" min="1" max="12" step="1" inputmode="numeric" value="5">
+          <button id="plus" class="step" type="button" aria-label="Tăng đòn bẩy">+</button>
+        </div>
+      </div>
+      <label class="field">
+        <span>Phí giao dịch mỗi chiều <small>(%)</small></span>
+        <input id="fee" type="number" min="0" max="99" step="0.001" inputmode="decimal" value="0">
+        <small class="hint">Ví dụ: phí 0,05% thì nhập 0.05. Phí được ước tính cho cả mở và đóng lệnh.</small>
+      </label>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div class="result-head">
+        <span>TIỀN KÝ QUỸ CẦN BỎ RA</span>
+        <strong id="margin">35.00 <small>USDT</small></strong>
+      </div>
+      <div class="rows">
+        <div><span>Giá trị vị thế</span><b id="position">175.00 USDT</b></div>
+        <div><span>Đòn bẩy</span><b id="levOut">5x</b></div>
+        <div><span>Lỗ do giá đi ngược</span><b id="priceLoss">7.00 USDT</b></div>
+        <div><span>Phí mở và đóng lệnh</span><b id="fees">0.00 USDT</b></div>
+        <div class="total"><span>Tổng lỗ dự kiến</span><b id="totalLoss">7.00 USDT</b></div>
+      </div>
+    </section>
+
+    <p class="note"><b>Lưu ý:</b> Công cụ giả định giá trị vị thế không đổi và phí mở/đóng được tính trên cùng giá trị vị thế. Chưa bao gồm phí vốn, trượt giá, mức ký quỹ duy trì hoặc dự phòng thanh lý. Kết quả là ước tính, không phải bảo đảm mức lỗ thực tế.</p>
+    <footer>
+      <button id="install" class="install" type="button" hidden>Cài ứng dụng</button>
+      <span>Thông số được lưu trên thiết bị này.</span>
+    </footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
